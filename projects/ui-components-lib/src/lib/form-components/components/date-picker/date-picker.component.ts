@@ -73,6 +73,10 @@ export class DatePickerComponent extends BaseInputComponent implements AfterView
   }
 
   selectCurrentTime(e: any) {
+    if (this.readonly) {
+      this.datePicker?.hideOverlay();
+      return;
+    }
     if (this.withoutTime) {
       const d = new Date();
       this.control.setValue(d.toISOString().split('T')[0]);
@@ -91,12 +95,20 @@ export class DatePickerComponent extends BaseInputComponent implements AfterView
   }
 
   afterClearDate() {
+    if (this.readonly) {
+      return;
+    }
     this.control.reset();
     this.onAfterClearDate.emit();
   }
 
   onManualInputCommit(): void {
-    if (!this.allowManualInput || this.isTimeOnly || this.selectionMode !== 'single') {
+    if (
+      this.readonly ||
+      !this.allowManualInput ||
+      this.isTimeOnly ||
+      this.selectionMode !== 'single'
+    ) {
       return;
     }
 
@@ -138,7 +150,7 @@ export class DatePickerComponent extends BaseInputComponent implements AfterView
   }
 
   onDateChange(value: Date): void {
-    if (!value) return;
+    if (this.readonly || !value) return;
     const dateValue = value instanceof Date ? value : new Date(value);
     const formattedDate = this.withoutTime
       ? DateHandler.formatDate(dateValue.toISOString(), DateFormats.DATE_ONLY)

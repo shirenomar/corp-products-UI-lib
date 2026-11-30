@@ -251,6 +251,7 @@ export class App {
       showIcon: true,
       variant: 'in',
       withoutTime: false,
+      readonly: true,
     },
     endDate: {
       label: 'End Date',
@@ -261,6 +262,7 @@ export class App {
       showIcon: true,
       variant: 'in',
       withoutTime: true,
+      readonly: true,
     },
     file: {
       label: 'Start Date',

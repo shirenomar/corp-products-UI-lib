@@ -14,7 +14,7 @@
       [placeholder]="placeholder ? placeholder : undefined"
       [showIcon]="showIcon && !readonly"
       [showOnFocus]="!readonly"
-      [readonlyInput]="readonly || !allowManualInput"
+      [readonlyInput]="!allowManualInput || readonly"
       [class]="'w-full'"
       [appendTo]="appendTo"
       [timeOnly]="isTimeOnly"
