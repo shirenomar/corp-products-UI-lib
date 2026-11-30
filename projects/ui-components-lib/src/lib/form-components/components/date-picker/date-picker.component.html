@@ -2,7 +2,7 @@
   <p-floatlabel [variant]="variant">
     <p-datepicker
       [selectionMode]="selectionMode"
-      [disabled]="disabled || readonly"
+      [disabled]="disabled"
       [formControl]="innerControl"
       (onSelect)="onDateChange($event)"
       [iconDisplay]="'input'"
