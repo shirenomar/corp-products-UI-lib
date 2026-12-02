@@ -1,44 +1,64 @@
 <div class="field flex flex-col gap-2 my-3 relative">
   <p-floatlabel [variant]="variant">
-    <p-datepicker [selectionMode]="selectionMode" [disabled]="disabled" [formControl]="innerControl"
-      (onSelect)="onDateChange($event)" [iconDisplay]="'input'" [showClear]="showClear" (onClear)="afterClearDate()"
-      [inputId]="inputId" [inputStyleClass]="'reset-default-styles ' + (basicInput ? 'basic-style' : '')"
-      [ngClass]="{ 'p-invalid ng-dirty ng-invalid': isInvalid }" [placeholder]="placeholder ? placeholder : undefined"
-      [showIcon]="showIcon" [class]="'w-full'" [appendTo]="appendTo" [timeOnly]="isTimeOnly" [hourFormat]="hourFormat"
-      [minDate]="minDate" [maxDate]="maxDate" [disabledDates]="disabledDates" [disabledDays]="disabledDays"
-      [keepInvalid]="allowManualInput" (change)="onManualInputCommit()" (keydown.enter)="onManualInputCommit()">
-      @if (isTimeOnly) {
-      <ng-template #inputicon let-clickCallBack="clickCallBack">
-        <i class="text-[18px] font-icon-time-clock" (click)="clickCallBack($event)"></i>
-      </ng-template>
-      <ng-template pTemplate="footer">
-        <div class="p-datepicker-buttonbar">
-          <button pButton type="button" class="p-button-text" (click)="selectCurrentTime($event)">
-            {{ 'now' | translate }}
-          </button>
-          <button pButton type="button" class="p-button-text" (click)="clearButtonClick($event)"> 
-            {{ 'cancel' | translate }}
-          </button>
-        </div>
-      </ng-template>
+    <p-datepicker
+      [selectionMode]="selectionMode"
+      [disabled]="disabled"
+      [formControl]="innerControl"
+      (onSelect)="onDateChange($event)"
+      [iconDisplay]="'input'"
+      [showClear]="showClear && !readonly"
+      (onClear)="afterClearDate()"
+      [inputId]="inputId"
+      [inputStyleClass]="'reset-default-styles ' + (basicInput ? 'basic-style' : '')"
+      [ngClass]="{ 'p-invalid ng-dirty ng-invalid': isInvalid }"
+      [placeholder]="placeholder ? placeholder : undefined"
+      [showIcon]="showIcon && !readonly"
+      [showOnFocus]="!readonly"
+      [readonlyInput]="!allowManualInput || readonly"
+      [class]="'w-full'"
+      [appendTo]="appendTo"
+      [timeOnly]="isTimeOnly"
+      [hourFormat]="hourFormat"
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [disabledDates]="disabledDates"
+      [disabledDays]="disabledDays"
+      [keepInvalid]="allowManualInput"
+      (change)="onManualInputCommit()"
+      (keydown.enter)="onManualInputCommit()"
+    >
+      @if (isTimeOnly && !readonly) {
+        <ng-template #inputicon let-clickCallBack="clickCallBack">
+          <i class="text-[18px] font-icon-time-clock" (click)="clickCallBack($event)"></i>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <div class="p-datepicker-buttonbar">
+            <button pButton type="button" class="p-button-text" (click)="selectCurrentTime($event)">
+              {{ 'now' | translate }}
+            </button>
+            <button pButton type="button" class="p-button-text" (click)="clearButtonClick($event)">
+              {{ 'cancel' | translate }}
+            </button>
+          </div>
+        </ng-template>
       }
     </p-datepicker>
 
     <label [for]="inputId">
       {{ label }}
       @if (required) {
-      <span [class.text-required]="required">*</span>
+        <span [class.text-required]="required">*</span>
       }
     </label>
   </p-floatlabel>
   @if (hint) {
-  <small class="p-mt-1">{{ hint }}</small>
+    <small class="p-mt-1">{{ hint }}</small>
   }
   @if (isInvalid && (control.dirty || control.touched)) {
-  <small class="p-error">
-    @for (error of control.errors | validationErrors; track error) {
-    {{ error }}<br>
-    }
-  </small>
+    <small class="p-error">
+      @for (error of control.errors | validationErrors; track error) {
+        {{ error }}<br />
+      }
+    </small>
   }
 </div>
