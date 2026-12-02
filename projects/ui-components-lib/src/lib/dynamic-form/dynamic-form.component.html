@@ -83,6 +83,7 @@
       </ng-template>
       <stc-select [control]="getFormControl(inputName, formGroup)" [id]="inputsMap[inputName].inputId"
         [name]="inputName" [label]="inputsMap[inputName].label" [placeholder]="inputsMap[inputName].placeholder || ''"
+        [appendTo]="inputsMap[inputName].appendTo || ''"
         [hint]="inputsMap[inputName].hint"
         [readonly]="inputsMap[inputName].readonly || dynamicFormData.isReadOnlyForm || false"
         [disabled]="inputsMap[inputName].disabled || false" [options]="inputsMap[inputName].selectOptions || []"

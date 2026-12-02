@@ -49,6 +49,7 @@ export interface InputsMapData {
   withoutTime?: boolean;
   //select button
   selectButtonOptions?: LabelValue<any>[];
+  appendTo?: string;
 
   // Input (text/textarea)
   inputType?: InputType;
