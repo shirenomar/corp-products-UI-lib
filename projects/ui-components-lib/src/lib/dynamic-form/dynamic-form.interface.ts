@@ -1,4 +1,5 @@
 import { FormGroup } from '@angular/forms';
+import type { OverlayOptions } from 'primeng/api';
 import { Observable } from 'rxjs';
 import { LabelValue } from '../form-components';
 import { FileUploadResponse, FileUploadState } from '../file-management/interfaces/file.interface';
@@ -50,6 +51,7 @@ export interface InputsMapData {
   //select button
   selectButtonOptions?: LabelValue<any>[];
   appendTo?: string;
+  overlayOptions?: OverlayOptions;
 
   // Input (text/textarea)
   inputType?: InputType;
