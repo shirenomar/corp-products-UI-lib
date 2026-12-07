@@ -10,6 +10,7 @@ import {
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PrimeTemplate } from 'primeng/api';
+import type { OverlayListenerOptions, OverlayOptions } from 'primeng/api';
 import { CheckboxModule } from 'primeng/checkbox';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -54,7 +55,12 @@ export class SelectComponent extends BaseInputComponent {
   @Input() dataKey!: string;
   @Input() size: 'small' | 'large' = 'small';
   @Input() scrollHeight = '200px';
-  @Input() appendTo = '';
+  /**
+   * Keep panel in the select tree (self) so it scrolls with the field in drawers
+   * instead of floating over other content when appendTo is body.
+   */
+  @Input() appendTo: string | HTMLElement = 'self';
+  @Input() overlayOptions: OverlayOptions | null = null;
 
   @Input() selectedItemsLabel!: string;
   @Input() basicInput!: boolean;
@@ -65,8 +71,40 @@ export class SelectComponent extends BaseInputComponent {
   @Input() defaultColor = '#DFE0E6';
   allSelectd = false;
 
+  /** Do not close on parent scroll; panel stays attached via appendTo self. */
+  readonly resolvedOverlayOptions: OverlayOptions = {
+    listener: (_event: Event, options?: OverlayListenerOptions) =>
+      this.handleOverlayListener(options),
+  };
+
   constructor() {
     super();
+  }
+
+  get effectiveOverlayOptions(): OverlayOptions {
+    if (!this.overlayOptions) {
+      return this.resolvedOverlayOptions;
+    }
+    return {
+      ...this.resolvedOverlayOptions,
+      ...this.overlayOptions,
+      listener: (event: Event, options?: OverlayListenerOptions) => {
+        if (options?.type === 'scroll') {
+          return this.handleOverlayListener(options);
+        }
+        if (this.overlayOptions?.listener) {
+          return this.overlayOptions.listener(event, options);
+        }
+        return options?.valid ?? true;
+      },
+    };
+  }
+
+  private handleOverlayListener(options?: OverlayListenerOptions): boolean {
+    if (options?.type === 'scroll') {
+      return false;
+    }
+    return options?.valid ?? true;
   }
 
   toggleAll(event: any) {
